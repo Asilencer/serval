@@ -26,6 +26,17 @@ enum AgentPlatform: String, CaseIterable, Codable, Sendable {
         self == .traex ? 0.88 : 1.0
     }
 
+    var logoResourceName: String? {
+        switch self {
+        case .claude:
+            return "claude"
+        case .codex:
+            return "codex"
+        case .traex:
+            return nil
+        }
+    }
+
     var skillLinkDirectory: String? {
         switch self {
         case .claude:

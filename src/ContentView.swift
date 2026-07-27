@@ -652,6 +652,24 @@ struct PromptsGridView: View {
     }
 }
 
+@MainActor
+private enum AgentLogoImageCache {
+    private static var images: [AgentPlatform: NSImage] = [:]
+
+    static func image(for platform: AgentPlatform) -> NSImage? {
+        if let image = images[platform] {
+            return image
+        }
+        guard let resourceName = platform.logoResourceName,
+              let url = Bundle.module.url(forResource: resourceName, withExtension: "png"),
+              let image = NSImage(contentsOf: url) else {
+            return nil
+        }
+        images[platform] = image
+        return image
+    }
+}
+
 struct AgentLogoView: View {
     let name: String
     let color: Color
@@ -763,6 +781,12 @@ struct AgentLogoView: View {
                     }
                     .frame(width: minSize, height: minSize)
                 }
+            } else if let platform,
+                      let image = AgentLogoImageCache.image(for: platform) {
+                Image(nsImage: image)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 32, height: 32)
             } else {
                 RoundedRectangle(cornerRadius: 8)
                     .fill(color.opacity(0.15))
