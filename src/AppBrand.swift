@@ -9,3 +9,15 @@ enum AppBrand {
     static let applicationSupportDirectory = "Serval"
     static let diagnosticsLogName = "Serval.log"
 }
+
+extension Bundle {
+    static let servalResources: Bundle = {
+        guard let url = Bundle.main.url(
+            forResource: "Serval_Serval",
+            withExtension: "bundle"
+        ), let bundle = Bundle(url: url) else {
+            return .module
+        }
+        return bundle
+    }()
+}

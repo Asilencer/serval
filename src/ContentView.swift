@@ -13,7 +13,7 @@ private enum AppLogoImageCache {
         named name: String,
         fileExtension: String
     ) -> NSImage? {
-        guard let url = Bundle.module.url(
+        guard let url = Bundle.servalResources.url(
             forResource: name,
             withExtension: fileExtension
         ) else {
@@ -661,7 +661,10 @@ private enum AgentLogoImageCache {
             return image
         }
         guard let resourceName = platform.logoResourceName,
-              let url = Bundle.module.url(forResource: resourceName, withExtension: "png"),
+              let url = Bundle.servalResources.url(
+                  forResource: resourceName,
+                  withExtension: "png"
+              ),
               let image = NSImage(contentsOf: url) else {
             return nil
         }

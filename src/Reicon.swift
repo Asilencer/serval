@@ -10,7 +10,7 @@ private enum ReiconImageCache {
             return image
         }
 
-        guard let url = Bundle.module.url(
+        guard let url = Bundle.servalResources.url(
             forResource: name,
             withExtension: "svg"
         ), let image = NSImage(contentsOf: url) else {
